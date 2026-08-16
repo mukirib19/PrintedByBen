@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useProject } from '../state/ProjectContext';
 import { SheetCanvas } from '../components/SheetCanvas';
 import { UploadDropzone } from '../components/shared/UploadDropzone';
+import { ImageTray } from '../components/shared/ImageTray';
 import { ExportButton } from '../components/shared/ExportButton';
 import { ViewOptionsToggle } from '../components/shared/ViewOptionsToggle';
 import { UndoRedoControls } from '../components/shared/UndoRedoControls';
@@ -73,7 +74,6 @@ export function PhotoLayoutToolScreen() {
   const handleExport = async () => {
     if (!state.present) return;
     const sheet = state.present.sheets[state.activeSheetIndex];
-    // We pass borderVisible down to the export layer
     const pdfBytes = await exportSheetPdf(sheet, state.present.images, state.present.templateId, state.borderVisible);
     downloadPdf(pdfBytes, state.present.templateId);
   };
@@ -94,38 +94,45 @@ export function PhotoLayoutToolScreen() {
   const totalCount = currentSheet.slots.length;
 
   return (
-    <div className="flex-1 flex flex-col md:flex-row bg-slate-100 overflow-hidden relative">
+    <div className="flex-1 flex flex-col md:flex-row bg-slate-900 overflow-hidden relative h-screen">
       {/* Back button layer */}
       <div className="absolute top-4 left-4 z-20">
-        <Link to="/" className="inline-flex items-center justify-center p-2 bg-white rounded-lg shadow-sm border border-slate-200 text-slate-500 hover:text-indigo-600 transition-colors">
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <Link 
+          to="/" 
+          className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white rounded-xl shadow-md border border-slate-700 backdrop-blur-sm transition-all text-xs font-semibold"
+        >
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
+          <span>Hub</span>
         </Link>
       </div>
 
-      {/* Editor Canvas */}
-      <main className="flex-1 p-4 md:p-8 flex items-center justify-center relative overflow-hidden">
+      {/* Editor Canvas Area */}
+      <main className="flex-1 h-[55vh] md:h-full p-3 md:p-6 flex items-center justify-center relative overflow-hidden bg-slate-950/60">
         <SheetCanvas />
-        <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur rounded-lg p-1 shadow-sm border border-slate-200 flex items-center">
-           <UndoRedoControls />
+        <div className="absolute bottom-4 right-4 bg-slate-800/90 backdrop-blur rounded-xl p-1.5 shadow-lg border border-slate-700 flex items-center z-30">
+          <UndoRedoControls />
         </div>
       </main>
 
       {/* Side Panel */}
-      <aside className="w-full md:w-80 flex-shrink-0 bg-white border-t md:border-t-0 md:border-l border-slate-200 flex flex-col z-10 shadow-sm max-h-screen">
-        <div className="p-6 overflow-y-auto flex-1 flex flex-col gap-8">
+      <aside className="w-full md:w-84 lg:w-96 flex-shrink-0 bg-white border-t md:border-t-0 md:border-l border-slate-200 flex flex-col z-20 shadow-xl max-h-[45vh] md:max-h-screen overflow-y-auto">
+        <div className="p-5 md:p-6 flex-1 flex flex-col gap-6">
           
           <div>
-            <h2 className="text-xl font-bold text-slate-900 mb-1">Photo Layout</h2>
-            <p className="text-sm text-slate-500 mb-4">Print 4 different photos in a perfect grid.</p>
+            <div className="flex items-center justify-between mb-1">
+              <h2 className="text-lg font-bold text-slate-900">Photo Layout (Quarters)</h2>
+              <span className="text-xs font-semibold px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100">4-Grid Sheet</span>
+            </div>
+            <p className="text-xs text-slate-500 mb-4">Print 4 distinct photos in a clean, equidistant 2×2 quadrant layout.</p>
             
-            <div className="mb-6">
-              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Sheet Size</label>
+            <div className="mb-4">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Sheet Dimensions</label>
               <select
                 value={selectedSizeId}
                 onChange={handleSizeChange}
-                className="w-full bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 block p-3 transition-all outline-none"
+                className="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 block p-2.5 transition-all outline-none"
               >
                 {SHEET_SIZES.map((size) => (
                   <option key={size.id} value={size.id}>
@@ -135,18 +142,21 @@ export function PhotoLayoutToolScreen() {
               </select>
             </div>
 
-            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Upload Photos</label>
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Upload Photos</label>
             <UploadDropzone showApplyToAllHint={false} />
           </div>
 
-          <div className="mt-auto flex flex-col gap-6">
+          {/* Image Library Tray */}
+          <ImageTray />
+
+          <div className="mt-auto flex flex-col gap-5 pt-2 border-t border-slate-100">
             <ViewOptionsToggle />
 
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-               <div className="flex justify-between items-center mb-1">
-                 <span className="text-sm font-medium text-slate-700">Slots filled</span>
-                 <span className="text-sm font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">{populatedCount} / {totalCount}</span>
-               </div>
+            <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex justify-between items-center">
+              <span className="text-xs font-semibold text-slate-700">Grid Slots Filled</span>
+              <span className="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100">
+                {populatedCount} of {totalCount} slots
+              </span>
             </div>
 
             <ExportButton 
