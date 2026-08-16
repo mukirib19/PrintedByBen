@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ke_passport",
+    "label": "Kenyan Passport",
+    "photoWidthMm": 35,
+    "photoHeightMm": 45,
+    "headHeightPctRange": [0.70, 0.80],
+    "background": "white"
+  },
+  {
+    "id": "ke_national_id",
+    "label": "Kenyan National ID",
+    "photoWidthMm": 35,
+    "photoHeightMm": 45,
+    "headHeightPctRange": [0.65, 0.80],
+    "background": "white"
+  },
+  {
+    "id": "us_visa",
+    "label": "US Visa / Passport",
+    "photoWidthMm": 51,
+    "photoHeightMm": 51,
+    "headHeightPctRange": [0.49, 0.69],
+    "background": "white"
+  },
+  {
+    "id": "uk_passport",
+    "label": "UK Passport",
+    "photoWidthMm": 35,
+    "photoHeightMm": 45,
+    "headHeightPctRange": [0.64, 0.75],
+    "background": "light-grey"
+  },
+  {
+    "id": "schengen_visa",
+    "label": "Schengen Visa",
+    "photoWidthMm": 35,
+    "photoHeightMm": 45,
+    "headHeightPctRange": [0.71, 0.80],
+    "background": "light-grey"
+  },
+  {
+    "id": "iso_id_card",
+    "label": "ISO ID Card",
+    "photoWidthMm": 85.6,
+    "photoHeightMm": 54,
+    "headHeightPctRange": [0.65, 0.80],
+    "background": "white"
+  }
+]
